@@ -40,6 +40,49 @@ switch (today) {
     default -> System.out.println("Midweek...");
 }
 ```
+## 4. Enum with field
+
+### Example
+
+An enum can have instance variables, a constructor, and methods.
+
+``` java
+enum Grade {
+    A(90),
+    B(80),
+    C(70),
+    D(60),
+    F(0);
+
+    private int score;
+
+    Grade(int score) {
+        this.score = score;
+    }
+
+    public int getScore() {
+        return score;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Grade grade = Grade.A;
+
+        System.out.println(grade);
+        System.out.println(grade.getScore());
+    }
+}
+```
+
+### Output
+
+``` text
+A
+90
+```
+
 # Java Swing GUI
 
 ## 1. What is Swing?
