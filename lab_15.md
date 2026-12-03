@@ -10,13 +10,13 @@ We will use a Student Management example.
 
 ## b. REST API Endpoints
 
-  HTTP Method   URL             Purpose
-  ------------- --------------- -----------------------
-  GET           `/students`     Get all students
-  GET           `/students/1`   Get student with ID 1
-  POST          `/students`     Add a student
-  PUT           `/students/1`   Update student 1
-  DELETE        `/students/1`   Delete student 1
+  | HTTP Method | URL | Purpose |
+|---|---|---|
+| GET | `/students` | Get all students |
+| GET | `/students/1` | Get student with ID 1 |
+| POST | `/students` | Add a student |
+| PUT | `/students/1` | Update student 1 |
+| DELETE | `/students/1` | Delete student 1 |
 
 ## c. How REST API Works
 
