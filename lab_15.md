@@ -74,10 +74,11 @@ public class Student {
         this.age = age;
     }
 
-    public void display() {
-        System.out.println("ID: " + id);
-        System.out.println("Name: " + name);
-        System.out.println("Age: " + age);
+    @Override
+    public String toString() {
+        return "ID: " + id +
+               ", Name: " + name +
+               ", Age: " + age;
     }
 }
 ```
@@ -85,6 +86,9 @@ public class Student {
 ### `src/Main.java`
 
 ``` java
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -92,10 +96,12 @@ public class Main {
         Student s1 = new Student(1, "Alice", 20);
         Student s2 = new Student(2, "Bob", 22);
 
-        s1.display();
-        System.out.println();
+        List<Student> students = new ArrayList<>();
 
-        s2.display();
+        students.add(s1);
+        students.add(s2);
+
+        System.out.println(students);
     }
 }
 ```
@@ -154,25 +160,7 @@ Put the downloaded JAR files in the `lib` folder.
 ]
 ```
 
-### `src/Student.java`
-
-``` java
-public class Student {
-
-    public int id;
-    public String name;
-    public int age;
-
-    public Student() {
-    }
-
-    public Student(int id, String name, int age) {
-        this.id = id;
-        this.name = name;
-        this.age = age;
-    }
-}
-```
+### `src/Student.java` -- same
 
 ### `src/Main.java`
 
@@ -195,12 +183,7 @@ public class Main {
                 new TypeReference<List<Student>>() {}
             );
 
-            for (Student s : students) {
-                System.out.println("ID: " + s.id);
-                System.out.println("Name: " + s.name);
-                System.out.println("Age: " + s.age);
-                System.out.println();
-            }
+            students.forEach(System.out::println);
 
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -340,29 +323,7 @@ server_no_dependency/
 └── out/
 ```
 
-### `src/Student.java`
-
-``` java
-public class Student {
-
-    private int id;
-    private String name;
-    private int age;
-
-    public Student(int id, String name, int age) {
-        this.id = id;
-        this.name = name;
-        this.age = age;
-    }
-
-    @Override
-    public String toString() {
-        return "ID: " + id +
-               ", Name: " + name +
-               ", Age: " + age;
-    }
-}
-```
+### `src/Student.java` - same
 
 ### `src/Main.java`
 
@@ -389,13 +350,10 @@ public class Main {
 
         server.createContext("/students", exchange -> {
 
-            StringBuilder response = new StringBuilder();
 
-            for (Student s : students) {
-                response.append(s).append("\n");
-            }
+            String response = students.toString();
 
-            byte[] data = response.toString().getBytes("UTF-8");
+            byte[] data = response.getBytes("UTF-8");
 
             exchange.getResponseHeaders().set(
                 "Content-Type", "text/plain; charset=UTF-8"
@@ -466,25 +424,7 @@ server_with_dependency/
 
 Use the same three Jackson JAR files from Step 2.
 
-### `src/Student.java`
-
-``` java
-public class Student {
-
-    public int id;
-    public String name;
-    public int age;
-
-    public Student() {
-    }
-
-    public Student(int id, String name, int age) {
-        this.id = id;
-        this.name = name;
-        this.age = age;
-    }
-}
-```
+### `src/Student.java` -- same
 
 ### `src/Main.java`
 
